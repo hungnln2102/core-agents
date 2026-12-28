@@ -22,6 +22,7 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(len(configs), 7)
         common = agents.read(ROOT / "rules/AGENTS.md").strip()
         acid = agents.read(ROOT / "rules/references/acid-transactions.md").strip()
+        ui_ux = agents.read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
         for role in agents.ROLES:
             with self.subTest(role=role):
                 config = tomllib.loads(configs[f"{role}-agent.toml"])
@@ -30,6 +31,7 @@ class AgentTests(unittest.TestCase):
                 body = agents.read(ROOT / "rules/roles" / f"{role}.md").strip()
                 self.assertIn(body, instructions)
                 self.assertEqual(role in agents.TRANSACTION_ROLES, acid in instructions)
+                self.assertEqual(role in agents.FRONTEND_DESIGN_ROLES, ui_ux in instructions)
 
     def test_install_idempotent_and_preserves_other_agents(self):
         with tempfile.TemporaryDirectory() as temporary:

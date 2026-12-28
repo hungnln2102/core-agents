@@ -7,6 +7,7 @@ Bộ cấu hình gồm một Hiến pháp chung và bảy Hiến pháp vai trò.
 - [Hiến pháp chung](rules/AGENTS.md) quy định quyền hạn, phê duyệt và kiểm chứng.
 - [Hiến pháp vai trò](rules/roles/) quy định trách nhiệm, điều kiện áp dụng năng lực và điểm bàn giao.
 - [Hướng dẫn giao dịch](rules/references/acid-transactions.md) là nguồn dùng chung cho Backend và Finance.
+- [Chuẩn thiết kế UX/UI Pro Craft](rules/references/ui-ux-pro-craft.md) là nguồn chuẩn giao diện cho Frontend Lead.
 - [Đặc tả và hướng dẫn chuyển đổi](docs/agent-constitutions-spec.md) đối chiếu các skill cũ với năng lực tương ứng.
 - [Cấu hình Codex](agents/) được sinh từ Hiến pháp. Sửa nguồn Markdown rồi sinh lại bằng [scripts/agents.py](scripts/agents.py).
 

@@ -22,6 +22,7 @@ ROLES = {
     "qa-automation": "Verify behavior with focused tests and report coverage limits.",
 }
 TRANSACTION_ROLES = {"backend-specialist", "finance-specialist"}
+FRONTEND_DESIGN_ROLES = {"frontend-lead"}
 FORBIDDEN = re.compile(
     r"(?im)(?:\b[A-Z]:[/\\]|file:///|(?<![\w.])~[/\\]|"
     r"(?<!\w)/(?:home|Users|var/www)/|//\s*turbo-all|\btask_boundary\b)"
@@ -42,12 +43,15 @@ def read(path: Path) -> str:
 def render() -> dict[str, str]:
     common = read(ROOT / "rules/AGENTS.md").strip()
     acid = read(ROOT / "rules/references/acid-transactions.md").strip()
+    ui_ux = read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
     configs = {}
     for role, description in ROLES.items():
         name = f"{role}-agent"
         instructions = [common, read(ROOT / "rules/roles" / f"{role}.md").strip()]
         if role in TRANSACTION_ROLES:
             instructions.append(acid)
+        if role in FRONTEND_DESIGN_ROLES:
+            instructions.append(ui_ux)
         configs[f"{name}.toml"] = (
             MANAGED
             + f"name = {json.dumps(name)}\n"
