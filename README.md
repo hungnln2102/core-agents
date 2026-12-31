@@ -1,6 +1,6 @@
 # Core Agents
 
-Bộ cấu hình gồm một Hiến pháp chung và bảy Hiến pháp vai trò. Năng lực chuyên môn nằm trong cấu hình agent. Repo ứng dụng cung cấp stack, cấu trúc, lệnh kiểm thử và quy tắc nghiệp vụ qua `AGENTS.md`.
+Bộ cấu hình gồm một Hiến pháp chung và tám Hiến pháp vai trò. Năng lực chuyên môn nằm trong cấu hình agent. Repo ứng dụng cung cấp stack, cấu trúc, lệnh kiểm thử và quy tắc nghiệp vụ qua `AGENTS.md`.
 
 ## Cấu trúc
 
@@ -8,6 +8,8 @@ Bộ cấu hình gồm một Hiến pháp chung và bảy Hiến pháp vai trò.
 - [Hiến pháp vai trò](rules/roles/) quy định trách nhiệm, điều kiện áp dụng năng lực và điểm bàn giao.
 - [Hướng dẫn giao dịch](rules/references/acid-transactions.md) là nguồn dùng chung cho Backend và Finance.
 - [Chuẩn thiết kế UX/UI Pro Craft](rules/references/ui-ux-pro-craft.md) là nguồn chuẩn giao diện cho Frontend Lead.
+- [Danh mục kiểm toán bảo mật](rules/references/security-checklist.md) là nguồn chuẩn rà soát phòng thủ cho Security Auditor.
+- [Quy trình CI/CD và Cổng Pre-Push](rules/references/git-cicd-pipeline.md) là nguồn chuẩn vận hành Git và kiểm thử CI/CD cho Git & CI/CD Specialist.
 - [Đặc tả và hướng dẫn chuyển đổi](docs/agent-constitutions-spec.md) đối chiếu các skill cũ với năng lực tương ứng.
 - [Cấu hình Codex](agents/) được sinh từ Hiến pháp. Sửa nguồn Markdown rồi sinh lại bằng [scripts/agents.py](scripts/agents.py).
 
@@ -30,10 +32,17 @@ Manifest gốc giữ định danh plugin. Để chuyển cấu hình sang runtim
 
 ## Thay đổi và phát hành
 
+Chạy bộ **Local CI Mirror** (khớp 100% với GitHub Actions tại [.github/workflows/validate.yml](.github/workflows/validate.yml)):
+
 ```sh
 python scripts/agents.py build
-python -m unittest discover -s tests
-git diff --check
+python scripts/ci.py
+```
+
+Để tự động chạy toàn bộ cổng kiểm thử trước mỗi lần `git push`, cài đặt hook `pre-push`:
+
+```sh
+python scripts/ci.py install-hook
 ```
 
 Một năng lực mới phải có vai trò chủ trì, điều kiện áp dụng và một nguồn hướng dẫn. Thay đổi Hiến pháp hoặc cấu hình agent đi qua nhánh và pull request. Sau khi hợp nhất phiên bản đã duyệt, chạy lại installer rồi mở phiên mới. Có thể quay lại phiên bản đã kiểm chứng bằng cách cài lại từ checkout của phiên bản đó.

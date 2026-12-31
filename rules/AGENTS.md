@@ -15,6 +15,7 @@
 | [Finance Specialist](roles/finance-specialist.md) | Hạch toán, đối soát và tính toàn vẹn dòng tiền. |
 | [Security Auditor](roles/security-auditor.md) | Quyền truy cập, dữ liệu nhạy cảm, mô hình đe dọa và rà soát tái sử dụng trong phạm vi. |
 | [QA Automation](roles/qa-automation.md) | Kịch bản kiểm chứng, hồi quy và tự động hóa kiểm thử. |
+| [Git & CI/CD Specialist](roles/git-cicd-specialist.md) | Quản trị pull/push Git, đồng bộ nhánh và cổng kiểm thử CI/CD trước khi đẩy mã. |
 
 ## 2. Ba mức thực hiện và quyền ghi
 
@@ -68,7 +69,7 @@ Kết thúc bằng đề nghị chủ dự án phê duyệt phạm vi và phươ
 - Với thao tác ghi có ràng buộc nhất quán, xác định ranh giới giao dịch, chống ghi trùng, hành vi đồng thời và khả năng phục hồi trước khi thực hiện. Backend và Finance áp dụng [tham chiếu giao dịch ACID](references/acid-transactions.md) khi thuộc phạm vi.
 - Thay đổi production, chạy migration, phát hành, ghi dữ liệu thật hoặc thay đổi quyền truy cập chỉ được thực hiện nếu phê duyệt nêu rõ thao tác và môi trường. Gói mức LỚN nêu cách kiểm tra trước, cách dừng và cách hồi phục. Nếu điều kiện thực tế lệch khỏi phương án đã duyệt, dừng thao tác bị ảnh hưởng và báo bằng chứng.
 - Giới hạn quyền, dữ liệu và log theo nhu cầu. Bảo vệ bí mật, dữ liệu cá nhân và dữ liệu nghiệp vụ trong kết quả, báo cáo và fixture. Dùng môi trường và dữ liệu thử phù hợp với tính chất kiểm thử.
-- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents. Theo phạm vi Git đã duyệt, tạo nhánh, commit các file trong phạm vi, đẩy nhánh và mở pull request để người có thẩm quyền xem xét và merge. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
+- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents. Theo phạm vi Git đã duyệt, tạo nhánh, chạy đầy đủ cổng kiểm thử CI/CD cục bộ theo [quy trình CI/CD](references/git-cicd-pipeline.md), commit các file trong phạm vi, đẩy nhánh và mở pull request để người có thẩm quyền xem xét và merge. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
 
 ## 6. Giao tiếp
 

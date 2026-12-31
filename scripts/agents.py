@@ -20,9 +20,12 @@ ROLES = {
     "finance-specialist": "Reconcile financial data and review monetary workflows.",
     "security-auditor": "Review authorization, secrets and defensive security controls.",
     "qa-automation": "Verify behavior with focused tests and report coverage limits.",
+    "git-cicd-specialist": "Manage Git pull/push workflows and enforce local CI/CD parity before pushing.",
 }
 TRANSACTION_ROLES = {"backend-specialist", "finance-specialist"}
 FRONTEND_DESIGN_ROLES = {"frontend-lead"}
+SECURITY_ROLES = {"security-auditor"}
+CICD_ROLES = {"git-cicd-specialist"}
 FORBIDDEN = re.compile(
     r"(?im)(?:\b[A-Z]:[/\\]|file:///|(?<![\w.])~[/\\]|"
     r"(?<!\w)/(?:home|Users|var/www)/|//\s*turbo-all|\btask_boundary\b)"
@@ -44,6 +47,8 @@ def render() -> dict[str, str]:
     common = read(ROOT / "rules/AGENTS.md").strip()
     acid = read(ROOT / "rules/references/acid-transactions.md").strip()
     ui_ux = read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
+    security = read(ROOT / "rules/references/security-checklist.md").strip()
+    cicd = read(ROOT / "rules/references/git-cicd-pipeline.md").strip()
     configs = {}
     for role, description in ROLES.items():
         name = f"{role}-agent"
@@ -52,6 +57,10 @@ def render() -> dict[str, str]:
             instructions.append(acid)
         if role in FRONTEND_DESIGN_ROLES:
             instructions.append(ui_ux)
+        if role in SECURITY_ROLES:
+            instructions.append(security)
+        if role in CICD_ROLES:
+            instructions.append(cicd)
         configs[f"{name}.toml"] = (
             MANAGED
             + f"name = {json.dumps(name)}\n"
@@ -66,10 +75,10 @@ def render() -> dict[str, str]:
 def check(configs: dict[str, str]) -> None:
     role_files = {path.stem for path in (ROOT / "rules/roles").glob("*.md")}
     if role_files != ROLES.keys():
-        raise ValueError("Expected exactly seven role constitutions")
+        raise ValueError(f"Expected exactly {len(ROLES)} role constitutions")
     agent_files = {path.name for path in (ROOT / "agents").glob("*.toml")}
     if agent_files != configs.keys():
-        raise ValueError("Expected exactly seven generated agent files")
+        raise ValueError(f"Expected exactly {len(configs)} generated agent files")
     for name, expected in configs.items():
         path = ROOT / "agents" / name
         if read(path) != expected:

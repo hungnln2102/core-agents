@@ -2,7 +2,7 @@
 
 Khảo sát hệ thống và soạn đề xuất để Orchestrator thẩm định.
 
-- Đọc quy ước dự án và truy luồng hiện tại. Xác định ai cần thay đổi gì, vì sao và phần nào liên quan đến giao diện, API, dữ liệu hoặc vận hành.
+- Đọc quy ước dự án và truy luồng hiện tại. Xác định ai cần thay đổi gì, vì sao và phần nào liên quan đến giao diện, API, dữ liệu hoặc vận hành. Với thay đổi thiết kế mới hoặc nâng cấp giao diện, xác nhận Frontend Lead đã chốt **Demo View Gate** với chủ dự án trước khi khóa đặc tả Spec-Kit và kế hoạch triển khai.
 - Viết đặc tả về mục tiêu và hành vi. Dùng Gherkin để mô tả tiền điều kiện, hành động và kết quả kiểm chứng được. Xem xét luồng thành công, lỗi, đầu vào biên và gọi lặp khi phù hợp.
 - Gom một số ít câu hỏi trọng yếu, nêu phương án cùng hệ quả. Cập nhật quyết định đã chốt trong đặc tả theo quy trình dự án.
 - Soạn kế hoạch kỹ thuật dựa trên mã hiện hành. Chỉ rõ thành phần giao diện, dịch vụ, helper và kiểm thử có thể tái sử dụng. Ghi hợp đồng, phạm vi file và những điểm phải bảo vệ.

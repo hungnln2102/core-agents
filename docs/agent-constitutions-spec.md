@@ -2,12 +2,12 @@
 
 ## Phạm vi
 
-Người dùng có thể gọi bảy agent theo ID hiện hành trong nhiều repo. Mỗi agent xác định năng lực cần áp dụng từ nhiệm vụ được giao, Hiến pháp vai trò và quy ước của repo sở hữu. Bộ phân phối Core Agents dùng các định nghĩa agent để cung cấp năng lực chuyên môn.
+Người dùng có thể gọi tám agent theo ID hiện hành trong nhiều repo. Mỗi agent xác định năng lực cần áp dụng từ nhiệm vụ được giao, Hiến pháp vai trò và quy ước của repo sở hữu. Bộ phân phối Core Agents dùng các định nghĩa agent để cung cấp năng lực chuyên môn.
 
 - Hiến pháp chung quy định thẩm quyền, ba mức thay đổi, Gói Đề Xuất Hợp Nhất, production, Git và nghiệm thu.
-- Bảy Hiến pháp vai trò tại `rules/roles/` giữ năng lực, điều kiện áp dụng, đầu ra và bàn giao. Tài liệu tham chiếu ACID tại `rules/references/acid-transactions.md` dùng chung cho Backend và Finance.
-- TOML được sinh từ Hiến pháp chung và đúng một Hiến pháp vai trò. Backend và Finance có thêm tham chiếu ACID. Bảy ID agent giữ nguyên.
-- Installer Python cài bảy TOML vào thư mục `agents` của Codex. Khi cập nhật, installer giữ cấu hình ngoài bảy ID quản lý và xử lý minh bạch định nghĩa cùng tên đã tùy chỉnh.
+- Tám Hiến pháp vai trò tại `rules/roles/` giữ năng lực, điều kiện áp dụng, đầu ra và bàn giao. Các tài liệu tham chiếu chuyên sâu đặt tại `rules/references/` gồm ACID (`acid-transactions.md`), UX/UI Pro Craft (`ui-ux-pro-craft.md`), Security Checklist (`security-checklist.md`) và Git CI/CD Pipeline (`git-cicd-pipeline.md`).
+- TOML được sinh từ Hiến pháp chung, đúng một Hiến pháp vai trò và các tài liệu tham chiếu tương ứng theo vai trò.
+- Installer Python cài tám TOML vào thư mục `agents` của Codex. Khi cập nhật, installer giữ cấu hình ngoài tám ID quản lý và xử lý minh bạch định nghĩa cùng tên đã tùy chỉnh.
 - Hướng dẫn cài đặt ghi trạng thái hỗ trợ theo runtime có bằng chứng. Việc Antigravity tự nạp các Hiến pháp vai trò cần được xác minh riêng.
 
 ## Ánh xạ 12 kỹ năng hiện hữu
@@ -21,6 +21,7 @@ Người dùng có thể gọi bảy agent theo ID hiện hành trong nhiều re
 | `finance-specialist` | `roles/finance-specialist.md` | Giao dịch tiền, hạch toán, đối soát, công nợ hoặc báo cáo tài chính. |
 | `security-auditor` | `roles/security-auditor.md` | Rà soát xác thực, phân quyền, bí mật, dữ liệu cá nhân hoặc tái sử dụng tại bề mặt thay đổi. |
 | `qa-automation` | `roles/qa-automation.md` | Lập và chạy kiểm chứng phù hợp với hành vi, mức thay đổi và quy ước repo. |
+| *(vai trò mới)* | `roles/git-cicd-specialist.md`, `rules/references/git-cicd-pipeline.md` | Quản trị pull/push Git, đồng bộ nhánh và chạy Local CI Mirror khớp Git CI trước khi đẩy mã. |
 | `spec-kit` | `rules/AGENTS.md`, `roles/lead-planner.md` | Thay đổi có ghi cần đề xuất. Lead Planner làm rõ các mục nghiệp vụ và tiêu chí phù hợp. |
 | `db-schema-source-of-truth` | `roles/backend-specialist.md` và AGENTS.md của repo | Chạm schema hoặc truy vấn. Xác định nguồn schema từ repo trước khi thay đổi. |
 | `acid-database-transaction-review` | `rules/references/acid-transactions.md` | Thay đổi cần nhất quán giao dịch, chống trùng, đồng thời hoặc đối soát. Backend xét kỹ thuật, Finance xét bất biến tài chính. |
@@ -65,11 +66,11 @@ Scenario: Xác minh quyền production trong thay đổi mức LỚN
   Then agent giữ các thao tác production ở trạng thái chờ phê duyệt
   And phần công việc thử nghiệm đã duyệt có thể tiếp tục nếu độc lập
 
-Scenario: Tạo và cài bảy agent
-  Given Hiến pháp chung và bảy Hiến pháp vai trò hợp lệ
+Scenario: Tạo và cài tám agent
+  Given Hiến pháp chung và tám Hiến pháp vai trò hợp lệ
   When bộ tạo sinh TOML và installer cài vào thư mục agents
-  Then bảy ID cũ tồn tại và mỗi TOML chứa đúng Hiến pháp vai trò
-  And Backend và Finance chứa tham chiếu ACID dùng chung
+  Then tám ID tồn tại và mỗi TOML chứa đúng Hiến pháp vai trò
+  And từng vai trò chứa đúng tài liệu tham chiếu chuyên sâu tương ứng (ACID, UX/UI, Security, Git CI/CD)
   And định nghĩa agent của bên thứ ba giữ nguyên
 
 Scenario: Áp dụng năng lực trong hai repo khác stack

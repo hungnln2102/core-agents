@@ -16,13 +16,15 @@ SPEC.loader.exec_module(agents)
 
 
 class AgentTests(unittest.TestCase):
-    def test_seven_valid_constitutions(self):
+    def test_eight_valid_constitutions(self):
         configs = agents.render()
         agents.check(configs)
-        self.assertEqual(len(configs), 7)
+        self.assertEqual(len(configs), 8)
         common = agents.read(ROOT / "rules/AGENTS.md").strip()
         acid = agents.read(ROOT / "rules/references/acid-transactions.md").strip()
         ui_ux = agents.read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
+        security = agents.read(ROOT / "rules/references/security-checklist.md").strip()
+        cicd = agents.read(ROOT / "rules/references/git-cicd-pipeline.md").strip()
         for role in agents.ROLES:
             with self.subTest(role=role):
                 config = tomllib.loads(configs[f"{role}-agent.toml"])
@@ -32,6 +34,8 @@ class AgentTests(unittest.TestCase):
                 self.assertIn(body, instructions)
                 self.assertEqual(role in agents.TRANSACTION_ROLES, acid in instructions)
                 self.assertEqual(role in agents.FRONTEND_DESIGN_ROLES, ui_ux in instructions)
+                self.assertEqual(role in agents.SECURITY_ROLES, security in instructions)
+                self.assertEqual(role in agents.CICD_ROLES, cicd in instructions)
 
     def test_install_idempotent_and_preserves_other_agents(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -39,7 +43,7 @@ class AgentTests(unittest.TestCase):
             custom = target / "custom.toml"
             custom.write_bytes(b"custom")
             configs = agents.render()
-            self.assertEqual(agents.install(configs, target), 7)
+            self.assertEqual(agents.install(configs, target), 8)
             self.assertEqual(agents.install(configs, target), 0)
             (target / "backend-specialist-agent.toml").write_text(agents.MANAGED, encoding="utf-8")
             self.assertEqual(agents.install(configs, target), 1)
@@ -67,4 +71,4 @@ class AgentTests(unittest.TestCase):
                     cwd=base, capture_output=True, text=True,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(len(list(target.glob("*.toml"))), 7)
+            self.assertEqual(len(list(target.glob("*.toml"))), 8)
