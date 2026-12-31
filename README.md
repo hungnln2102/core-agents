@@ -13,18 +13,50 @@ Bộ cấu hình gồm một Hiến pháp chung và tám Hiến pháp vai trò. 
 - [Đặc tả và hướng dẫn chuyển đổi](docs/agent-constitutions-spec.md) đối chiếu các skill cũ với năng lực tương ứng.
 - [Cấu hình Codex](agents/) được sinh từ Hiến pháp. Sửa nguồn Markdown rồi sinh lại bằng [scripts/agents.py](scripts/agents.py).
 
+## 8 Phòng ban & Bộ Profile theo loại dự án
+
+| Phòng ban | ID cấu hình | Trách nhiệm chính |
+| :--- | :--- | :--- |
+| **Orchestrator** | `orchestrator-agent` | Điều phối phạm vi, phê duyệt đề xuất, ADR & nghiệm thu. |
+| **Lead Planner** | `lead-planner-agent` | Khảo sát, đặc tả Gherkin khai báo, NFR & lập kế hoạch. |
+| **Git & CI/CD** | `git-cicd-specialist-agent` | Quản trị pull/push Git, Local CI Mirror & cổng Pre-Push. |
+| **Frontend Lead** | `frontend-lead-agent` | Thiết kế giao diện UX/UI Pro Craft, Core Web Vitals & WCAG 2.2 AA. |
+| **Backend Specialist** | `backend-specialist-agent` | API, dữ liệu, schema SSOT, ACID, resilience & observability. |
+| **QA Automation** | `qa-automation-agent` | Test Pyramid, Contract testing, chống flaky & hồi quy. |
+| **Security Auditor** | `security-auditor-agent` | OWASP ASVS L1/L2, kiểm toán bảo mật, SCA & Reuse Audit. |
+| **Finance Specialist** | `finance-specialist-agent` | Sổ cái bất biến, kế toán kép, đối soát 3 chiều & idempotency. |
+
+**Phân tầng theo loại dự án** *(chỉ hiển thị phòng ban phù hợp, người dùng tự chọn đúng những phòng ban mình cần — không ép cài hết)*:
+
+| Profile | Loại dự án | Phòng ban khả dụng |
+| :--- | :--- | :--- |
+| **`web`** | Website, Dashboard, Portal, SaaS | Đủ cả 8 phòng ban (Nhóm Lõi + 5 chuyên môn Web/Finance). |
+| **`apps`** | Ứng dụng Mobile / Desktop | Nhóm Lõi + Frontend, Backend, QA, Security. |
+| **`tool`** | CLI, Script, Crawler, Automation | Nhóm Lõi + Backend, QA, Frontend *(tùy chọn nếu có GUI)*. |
+| **`game`** | Unity, Cocos, Godot, HTML5 | Nhóm Lõi + Frontend, Backend, QA. |
+| **`all`** | Tùy chọn tự do | Hiển thị toàn bộ 8 phòng ban. |
+
 ## Cài đặt CLI 1 lần & Cài theo từng dự án (Khuyên dùng)
 
 Cài đặt CLI `core-agents` một lần duy nhất trên máy (Python 3.11+, không phụ thuộc thư viện ngoài):
 
 ```sh
+# Cài trực tiếp từ GitHub:
+pip install git+https://github.com/hungnln2102/core-agents.git
+
+# Hoặc cài từ thư mục clone cục bộ (chế độ editable):
 pip install -e .
 ```
 
 Sau đó vào thư mục **bất kỳ dự án nào** (Web, Apps, Tool, Game) và chạy:
 
 ```sh
+# Chế độ tương tác: hỏi loại dự án -> lọc danh sách -> tự chọn phòng ban cần dùng
 core-agents init
+
+# Hoặc cài nhanh không tương tác (ví dụ trọn bộ 8 phòng ban cho Web):
+core-agents init --profile web --all --yes
+core-agents init --profile tool --roles orchestrator,backend-specialist,qa-automation --yes
 ```
 
 - Terminal sẽ hỏi loại dự án (`Web`, `Apps`, `Tool`, `Game`, `All`), lọc đúng các phòng ban phù hợp và để bạn tự chọn những phòng ban thực sự cần (không ép cài toàn bộ).
