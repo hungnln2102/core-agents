@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -20,9 +21,12 @@ ROLES = {
     "finance-specialist": "Reconcile financial data and review monetary workflows.",
     "security-auditor": "Review authorization, secrets and defensive security controls.",
     "qa-automation": "Verify behavior with focused tests and report coverage limits.",
+    "git-cicd-specialist": "Manage Git pull/push workflows and enforce local CI/CD parity before pushing.",
 }
 TRANSACTION_ROLES = {"backend-specialist", "finance-specialist"}
 FRONTEND_DESIGN_ROLES = {"frontend-lead"}
+SECURITY_ROLES = {"security-auditor"}
+CICD_ROLES = {"git-cicd-specialist"}
 FORBIDDEN = re.compile(
     r"(?im)(?:\b[A-Z]:[/\\]|file:///|(?<![\w.])~[/\\]|"
     r"(?<!\w)/(?:home|Users|var/www)/|//\s*turbo-all|\btask_boundary\b)"
@@ -44,6 +48,8 @@ def render() -> dict[str, str]:
     common = read(ROOT / "rules/AGENTS.md").strip()
     acid = read(ROOT / "rules/references/acid-transactions.md").strip()
     ui_ux = read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
+    security = read(ROOT / "rules/references/security-checklist.md").strip()
+    cicd = read(ROOT / "rules/references/git-cicd-pipeline.md").strip()
     configs = {}
     for role, description in ROLES.items():
         name = f"{role}-agent"
@@ -52,6 +58,10 @@ def render() -> dict[str, str]:
             instructions.append(acid)
         if role in FRONTEND_DESIGN_ROLES:
             instructions.append(ui_ux)
+        if role in SECURITY_ROLES:
+            instructions.append(security)
+        if role in CICD_ROLES:
+            instructions.append(cicd)
         configs[f"{name}.toml"] = (
             MANAGED
             + f"name = {json.dumps(name)}\n"
@@ -66,10 +76,10 @@ def render() -> dict[str, str]:
 def check(configs: dict[str, str]) -> None:
     role_files = {path.stem for path in (ROOT / "rules/roles").glob("*.md")}
     if role_files != ROLES.keys():
-        raise ValueError("Expected exactly seven role constitutions")
+        raise ValueError(f"Expected exactly {len(ROLES)} role constitutions")
     agent_files = {path.name for path in (ROOT / "agents").glob("*.toml")}
     if agent_files != configs.keys():
-        raise ValueError("Expected exactly seven generated agent files")
+        raise ValueError(f"Expected exactly {len(configs)} generated agent files")
     for name, expected in configs.items():
         path = ROOT / "agents" / name
         if read(path) != expected:
@@ -132,15 +142,212 @@ def install(configs: dict[str, str], directory: Path) -> int:
     return changed
 
 
-def main() -> int:
+def _load_profiles():
+    try:
+        from scripts import profiles as mod  # type: ignore[import-not-found]
+        return mod
+    except ImportError:
+        spec = importlib.util.spec_from_file_location(
+            "core_agents_profiles", Path(__file__).with_name("profiles.py")
+        )
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        return mod
+
+
+def run_init(
+    project_dir: Path,
+    *,
+    profile: str | None = None,
+    roles: str | None = None,
+    directory: Path | None = None,
+    select_all: bool = False,
+    assume_yes: bool = False,
+    stdin=None,
+    stdout=None,
+) -> int:
+    mod = _load_profiles()
+    out = stdout or sys.stdout
+    project_dir = project_dir.resolve()
+    project_dir.mkdir(parents=True, exist_ok=True)
+    profile_key, selected_roles, target_dir, directory_rel = mod.interactive_init(
+        project_dir,
+        profile_arg=profile,
+        roles_arg=roles,
+        directory_arg=directory,
+        select_all=select_all,
+        assume_yes=assume_yes,
+        stdin=stdin or sys.stdin,
+        stdout=out,
+    )
+    configs = render()
+    check(configs)
+
+    agents_md = project_dir / "AGENTS.md"
+    if agents_md.exists():
+        agents_status = "Giữ nguyên AGENTS.md hiện có của dự án (không ghi đè)"
+    else:
+        agents_md.write_text(
+            mod.render_project_agents_md(project_dir.name, mod.PROFILES[profile_key].label, selected_roles),
+            encoding="utf-8",
+            newline="\n",
+        )
+        agents_status = "Đã tạo AGENTS.md mặc định với bảng phân công phòng ban đã chọn"
+
+    mod.write_manifest(project_dir, profile_key, selected_roles, directory_rel)
+    updated, removed = mod.sync_project_agents(
+        configs,
+        selected_roles,
+        target_dir,
+        root=ROOT,
+        managed_header=MANAGED,
+        read_fn=read,
+        write_fn=atomic_write,
+        install_fn=install,
+    )
+    out.write(
+        f"\n[1/3] Quy tắc riêng của dự án (ưu tiên cao hơn Core):\n"
+        f"      ✓ {agents_status}\n"
+        f"[2/3] Lưu cấu hình dự án:\n"
+        f"      ✓ Đã ghi {mod.MANIFEST_NAME} (profile: {profile_key}, {len(selected_roles)} phòng ban)\n"
+        f"[3/3] Cài đặt phòng ban tại {target_dir}:\n"
+    )
+    for role in selected_roles:
+        out.write(f"      ✓ {role}-agent.toml\n")
+    if removed:
+        out.write(f"      ✓ Đã gỡ {removed} phòng ban managed không còn trong danh sách\n")
+    out.write(
+        f"\nHoàn tất! Đã đồng bộ {len(selected_roles)} phòng ban (cập nhật mới {updated}) "
+        f"cho dự án [{mod.PROFILES[profile_key].label}].\n"
+        "Mẹo: Sửa AGENTS.md dự án có hiệu lực ngay; chỉ chạy 'core-agents update' "
+        "khi Core Agents trên Git có bản mới.\n"
+    )
+    return 0
+
+
+def run_update(project_dir: Path, *, pull: bool = False, stdout=None) -> int:
+    mod = _load_profiles()
+    out = stdout or sys.stdout
+    project_dir = project_dir.resolve()
+    if pull:
+        msg = mod.pull_core_repo(ROOT)
+        out.write(f"[pull] Core Agents: {msg}\n")
+    manifest = mod.load_manifest(project_dir)
+    roles = list(manifest["roles"])  # type: ignore[arg-type]
+    raw_dir = Path(str(manifest.get("directory") or mod.DEFAULT_TARGET_SUBDIR))
+    target_dir = raw_dir if raw_dir.is_absolute() else (project_dir / raw_dir)
+
+    configs = render()
+    check(configs)
+    updated, removed = mod.sync_project_agents(
+        configs,
+        roles,
+        target_dir,
+        root=ROOT,
+        managed_header=MANAGED,
+        read_fn=read,
+        write_fn=atomic_write,
+        install_fn=install,
+    )
+    out.write(
+        f"[{project_dir.name}] Đã cập nhật {updated}/{len(roles)} phòng ban "
+        f"(gỡ {removed} phòng ban cũ; giữ nguyên AGENTS.md và mọi agent tùy chỉnh).\n"
+    )
+    return 0
+
+
+def run_status(project_dir: Path, *, stdout=None) -> int:
+    mod = _load_profiles()
+    out = stdout or sys.stdout
+    project_dir = project_dir.resolve()
+    manifest = mod.load_manifest(project_dir)
+    roles = list(manifest["roles"])  # type: ignore[arg-type]
+    raw_dir = Path(str(manifest.get("directory") or mod.DEFAULT_TARGET_SUBDIR))
+    target_dir = raw_dir if raw_dir.is_absolute() else (project_dir / raw_dir)
+    configs = render()
+    outdated = []
+    for role in roles:
+        name = f"{role}-agent.toml"
+        path = target_dir / name
+        if not path.exists() or read(path) != configs[name]:
+            outdated.append(role)
+    out.write(
+        f"Dự án: {project_dir.name} | Profile: {manifest.get('profile', 'custom')} | "
+        f"Phòng ban: {', '.join(roles)}\n"
+    )
+    if outdated:
+        out.write(f"Cần cập nhật ({len(outdated)}): {', '.join(outdated)} -> chạy 'core-agents update'\n")
+        return 1
+    out.write("Trạng thái: Đã đồng bộ mới nhất với Core Agents.\n")
+    return 0
+
+
+def run_update_all(workspace_dir: Path, *, pull: bool = False, stdout=None) -> int:
+    mod = _load_profiles()
+    out = stdout or sys.stdout
+    workspace_dir = workspace_dir.resolve()
+    if pull:
+        msg = mod.pull_core_repo(ROOT)
+        out.write(f"[pull] Core Agents: {msg}\n")
+    projects = sorted(
+        child for child in workspace_dir.iterdir()
+        if child.is_dir() and (child / mod.MANIFEST_NAME).exists()
+    )
+    if not projects:
+        out.write(f"Không tìm thấy dự án nào có {mod.MANIFEST_NAME} trong {workspace_dir}.\n")
+        return 0
+    for project in projects:
+        run_update(project, pull=False, stdout=out)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build", help="Regenerate tracked Codex agent definitions")
     commands.add_parser("check", help="Validate sources, manifests and tracked definitions")
-    installer = commands.add_parser("install", help="Install definitions without replacing other agents")
+    installer = commands.add_parser("install", help="Install all definitions into a global agents directory")
     installer.add_argument("--directory", type=Path, help="Destination agents directory")
-    args = parser.parse_args()
+
+    init_cmd = commands.add_parser("init", help="Interactive tiered setup for a specific project")
+    init_cmd.add_argument("--project", type=Path, default=Path.cwd(), help="Target project directory (default: cwd)")
+    init_cmd.add_argument("--profile", type=str, help="Project type: web, apps, tool, game, all")
+    init_cmd.add_argument("--roles", type=str, help="Comma-separated role IDs to install")
+    init_cmd.add_argument("--directory", type=Path, help="Agent output directory relative to project or absolute")
+    init_cmd.add_argument("--all", dest="select_all", action="store_true", help="Select all roles in chosen profile")
+    init_cmd.add_argument("--yes", "-y", dest="assume_yes", action="store_true", help="Non-interactive mode")
+
+    upd_cmd = commands.add_parser("update", help="Update only the roles subscribed by this project")
+    upd_cmd.add_argument("--project", type=Path, default=Path.cwd(), help="Target project directory (default: cwd)")
+    upd_cmd.add_argument("--pull", action="store_true", help="Fast-forward git pull core-agents before updating")
+
+    st_cmd = commands.add_parser("status", help="Check whether this project's agents match Core Agents")
+    st_cmd.add_argument("--project", type=Path, default=Path.cwd(), help="Target project directory (default: cwd)")
+
+    all_cmd = commands.add_parser("update-all", help="Update all projects with .core-agents.json in a folder")
+    all_cmd.add_argument("workspace", type=Path, nargs="?", default=Path.cwd(), help="Parent directory of projects")
+    all_cmd.add_argument("--pull", action="store_true", help="Fast-forward git pull core-agents before updating")
+
+    args = parser.parse_args(argv)
     try:
+        if args.command == "init":
+            return run_init(
+                args.project,
+                profile=args.profile,
+                roles=args.roles,
+                directory=args.directory,
+                select_all=args.select_all,
+                assume_yes=args.assume_yes,
+            )
+        if args.command == "update":
+            return run_update(args.project, pull=args.pull)
+        if args.command == "status":
+            return run_status(args.project)
+        if args.command == "update-all":
+            return run_update_all(args.workspace, pull=args.pull)
+
         configs = render()
         if args.command == "build":
             for name, value in configs.items():
@@ -158,5 +365,9 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
+def cli_main() -> None:
     sys.exit(main())
+
+
+if __name__ == "__main__":
+    cli_main()

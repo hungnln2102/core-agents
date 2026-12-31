@@ -1,0 +1,9 @@
+# Danh mục kiểm toán bảo mật phòng thủ (Security Checklist)
+
+Áp dụng cho vai trò **Security Auditor** khi rà soát mã nguồn, API, cấu hình, dữ liệu nhạy cảm và bề mặt thay đổi.
+
+- **Xác thực, Phiên & Phân quyền (OWASP ASVS L1/L2)**: Phân mức kiểm toán theo độ nhạy cảm — áp dụng ASVS Level 1 cho ứng dụng tiêu chuẩn và Level 2 cho hệ thống tài chính/dữ liệu nhạy cảm (băm mật khẩu thích ứng như Argon2/bcrypt, MFA khi phù hợp, hủy phiên đúng lúc khi đăng xuất). Xác minh mọi điểm vào nhạy cảm đều kiểm tra phiên, vai trò (RBAC) và quyền sở hữu tài nguyên (chống IDOR/BOLA) theo nguyên tắc từ chối mặc định (deny-by-default).
+- **Đầu vào & Tiêm mã (Input & Injection)**: Kiểm tra ràng buộc kiểu, độ dài và miền giá trị tại ranh giới hệ thống. Bắt buộc dùng truy vấn tham số hóa (chống SQL/NoSQL injection), mã hóa ngữ cảnh đầu ra (chống XSS), chống CSRF cho phiên cookie và chống SSRF khi gọi URL từ đầu vào người dùng.
+- **Mã hóa, Bí mật & Dữ liệu cá nhân (Crypto, Secrets & PII)**: Bảo đảm mã hóa dữ liệu truyền tải (TLS 1.2+/1.3) và mã hóa dữ liệu lưu trữ (at-rest) đối với thông tin nhạy cảm. Không để khóa API, token, mật khẩu hoặc chuỗi kết nối thật trong mã nguồn, fixture, log hoặc thông báo lỗi. Che dữ liệu nhạy cảm trước khi xuất báo cáo; khi phát hiện rò rỉ, đề xuất thu hồi và xoay vòng ngay.
+- **Phụ thuộc & Cấu hình tối thiểu (NIST SSDF Supply-Chain & Least Privilege)**: Hạn chế quyền dịch vụ, token CI/CD và CORS/CSP ở mức tối thiểu cần thiết. Khi thêm hoặc nâng cấp gói phụ thuộc/lockfile, chạy kiểm tra lỗ hổng phụ thuộc tự động (SCA như `npm audit`, `pip-audit` hoặc scanner của repo) và rà soát thay đổi mở rộng bề mặt tấn công.
+- **Bằng chứng phòng thủ**: Với mỗi phát hiện, ghi rõ mức độ nghiêm trọng, vị trí (đã che bí mật), kịch bản khai thác hợp lý, cách khắc phục tại nguồn và bước kiểm chứng sau sửa.

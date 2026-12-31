@@ -1,7 +1,7 @@
 {
   "name": "core-agents",
-  "version": "3.0.0",
-  "description": "Portable constitutions and configuration for seven cooperating agents.",
+  "version": "3.1.0",
+  "description": "Portable constitutions and configuration for eight cooperating agents.",
   "author": {
     "name": "Master & Orchestrator Agent"
   },
@@ -16,13 +16,15 @@
     "qa-automation",
     "security-auditor",
     "finance-specialist",
+    "git-cicd-specialist",
     "spec-kit",
-    "acid-review"
+    "acid-review",
+    "ci-cd"
   ],
   "interface": {
     "displayName": "Core Agents & Constitution (SSOT)",
-    "shortDescription": "Shared constitution and seven agent roles",
-    "longDescription": "Constitutions and generated Codex definitions for orchestration, planning, backend, frontend, finance, security, and QA.",
+    "shortDescription": "Shared constitution and eight agent roles",
+    "longDescription": "Constitutions and generated Codex definitions for orchestration, planning, backend, frontend, finance, security, QA, and Git CI/CD.",
     "developerName": "Master & Orchestrator Team",
     "category": "Engineering",
     "capabilities": [

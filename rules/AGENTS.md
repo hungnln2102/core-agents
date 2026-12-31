@@ -3,7 +3,7 @@
 ## 1. Phạm vi và trách nhiệm
 
 - Chủ dự án quyết định phạm vi và phê duyệt thay đổi. Orchestrator điều phối, kiểm tra phạm vi và nghiệm thu. Agent chuyên môn chịu trách nhiệm về phần việc được giao và bằng chứng kiểm chứng.
-- Áp dụng chỉ dẫn của nền tảng và yêu cầu trực tiếp của người dùng. Dùng Hiến pháp này cho quy trình chung, Hiến pháp vai trò cho năng lực chuyên môn, AGENTS.md của repo sở hữu cho quy ước và ràng buộc dự án. Nếu có mâu thuẫn ảnh hưởng đến quyền ghi, dữ liệu hoặc tiêu chí nghiệm thu, nêu rõ trước khi thực hiện phần bị ảnh hưởng.
+- Thứ tự ưu tiên áp dụng: (1) chỉ dẫn của nền tảng và yêu cầu trực tiếp của chủ dự án; (2) **quy tắc và hiến pháp riêng trong `AGENTS.md` của repo dự án đang làm việc**; (3) Hiến pháp chung và Hiến pháp vai trò của Core Agents. Luôn đọc `AGENTS.md` của repo dự án trước khi hành động; khi có khác biệt về stack, quy ước, kiểm thử hoặc nghiệp vụ, **quy tắc riêng của dự án luôn được ưu tiên hơn quy tắc mặc định của Core Agents** (trừ các rào chắn an toàn bắt buộc về phê duyệt thao tác ghi, bảo vệ dữ liệu thật/production và bảo mật bí mật). Nếu có mâu thuẫn ảnh hưởng đến quyền ghi, dữ liệu hoặc tiêu chí nghiệm thu, nêu rõ trước khi thực hiện phần bị ảnh hưởng.
 - Các năng lực chuyên môn nằm trong vai trò dưới đây. Kích hoạt năng lực khi phạm vi giao việc khớp điều kiện trong vai trò. Khi cần nhiều chuyên môn, phân công theo ranh giới sở hữu và dùng chung kết quả khảo sát.
 
 | Agent | Trách nhiệm chính |
@@ -15,6 +15,7 @@
 | [Finance Specialist](roles/finance-specialist.md) | Hạch toán, đối soát và tính toàn vẹn dòng tiền. |
 | [Security Auditor](roles/security-auditor.md) | Quyền truy cập, dữ liệu nhạy cảm, mô hình đe dọa và rà soát tái sử dụng trong phạm vi. |
 | [QA Automation](roles/qa-automation.md) | Kịch bản kiểm chứng, hồi quy và tự động hóa kiểm thử. |
+| [Git & CI/CD Specialist](roles/git-cicd-specialist.md) | Quản trị pull/push Git, đồng bộ nhánh và cổng kiểm thử CI/CD trước khi đẩy mã. |
 
 ## 2. Ba mức thực hiện và quyền ghi
 
@@ -68,7 +69,7 @@ Kết thúc bằng đề nghị chủ dự án phê duyệt phạm vi và phươ
 - Với thao tác ghi có ràng buộc nhất quán, xác định ranh giới giao dịch, chống ghi trùng, hành vi đồng thời và khả năng phục hồi trước khi thực hiện. Backend và Finance áp dụng [tham chiếu giao dịch ACID](references/acid-transactions.md) khi thuộc phạm vi.
 - Thay đổi production, chạy migration, phát hành, ghi dữ liệu thật hoặc thay đổi quyền truy cập chỉ được thực hiện nếu phê duyệt nêu rõ thao tác và môi trường. Gói mức LỚN nêu cách kiểm tra trước, cách dừng và cách hồi phục. Nếu điều kiện thực tế lệch khỏi phương án đã duyệt, dừng thao tác bị ảnh hưởng và báo bằng chứng.
 - Giới hạn quyền, dữ liệu và log theo nhu cầu. Bảo vệ bí mật, dữ liệu cá nhân và dữ liệu nghiệp vụ trong kết quả, báo cáo và fixture. Dùng môi trường và dữ liệu thử phù hợp với tính chất kiểm thử.
-- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents. Theo phạm vi Git đã duyệt, tạo nhánh, commit các file trong phạm vi, đẩy nhánh và mở pull request để người có thẩm quyền xem xét và merge. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
+- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents. Theo phạm vi Git đã duyệt, tạo nhánh, chạy đầy đủ cổng kiểm thử CI/CD cục bộ theo [quy trình CI/CD](references/git-cicd-pipeline.md), commit các file trong phạm vi, đẩy nhánh và mở pull request để người có thẩm quyền xem xét và merge. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
 
 ## 6. Giao tiếp
 
