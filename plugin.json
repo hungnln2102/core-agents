@@ -1,7 +1,7 @@
 {
   "name": "core-agents",
   "displayName": "Core Agents & Constitution (SSOT)",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Portable constitutions and configuration for eight cooperating agents.",
   "author": {
     "name": "Master & Orchestrator Agent"

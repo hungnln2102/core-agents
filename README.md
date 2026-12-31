@@ -13,7 +13,34 @@ Bộ cấu hình gồm một Hiến pháp chung và tám Hiến pháp vai trò. 
 - [Đặc tả và hướng dẫn chuyển đổi](docs/agent-constitutions-spec.md) đối chiếu các skill cũ với năng lực tương ứng.
 - [Cấu hình Codex](agents/) được sinh từ Hiến pháp. Sửa nguồn Markdown rồi sinh lại bằng [scripts/agents.py](scripts/agents.py).
 
-## Cài đặt cho Codex
+## Cài đặt CLI 1 lần & Cài theo từng dự án (Khuyên dùng)
+
+Cài đặt CLI `core-agents` một lần duy nhất trên máy (Python 3.11+, không phụ thuộc thư viện ngoài):
+
+```sh
+pip install -e .
+```
+
+Sau đó vào thư mục **bất kỳ dự án nào** (Web, Apps, Tool, Game) và chạy:
+
+```sh
+core-agents init
+```
+
+- Terminal sẽ hỏi loại dự án (`Web`, `Apps`, `Tool`, `Game`, `All`), lọc đúng các phòng ban phù hợp và để bạn tự chọn những phòng ban thực sự cần (không ép cài toàn bộ).
+- Tự tạo `.core-agents.json` lưu danh sách phòng ban đã chọn và tạo file mẫu `AGENTS.md` (nếu dự án chưa có) kèm bảng phân công phòng ban.
+- **Ưu tiên dự án:** Mọi quy tắc riêng ghi trong `AGENTS.md` của dự án **luôn ưu tiên cao hơn** Core Agents và có hiệu lực ngay khi sửa (không cần chạy `update`).
+- Chỉ khi repo `core-agents` trên Git có bản nâng cấp mới, đứng tại dự án chạy:
+
+```sh
+core-agents update --pull
+# Hoặc cập nhật hàng loạt nhiều dự án trong cùng thư mục:
+core-agents update-all . --pull
+# Xem trạng thái đồng bộ của dự án:
+core-agents status
+```
+
+## Cài đặt toàn cục cho Codex (đủ cả 8 phòng ban)
 
 Clone repo vào thư mục anh chọn, rồi chạy từ thư mục gốc của repo với Python 3.11 trở lên.
 

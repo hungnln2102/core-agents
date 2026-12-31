@@ -3,7 +3,7 @@
 ## 1. Phạm vi và trách nhiệm
 
 - Chủ dự án quyết định phạm vi và phê duyệt thay đổi. Orchestrator điều phối, kiểm tra phạm vi và nghiệm thu. Agent chuyên môn chịu trách nhiệm về phần việc được giao và bằng chứng kiểm chứng.
-- Áp dụng chỉ dẫn của nền tảng và yêu cầu trực tiếp của người dùng. Dùng Hiến pháp này cho quy trình chung, Hiến pháp vai trò cho năng lực chuyên môn, AGENTS.md của repo sở hữu cho quy ước và ràng buộc dự án. Nếu có mâu thuẫn ảnh hưởng đến quyền ghi, dữ liệu hoặc tiêu chí nghiệm thu, nêu rõ trước khi thực hiện phần bị ảnh hưởng.
+- Thứ tự ưu tiên áp dụng: (1) chỉ dẫn của nền tảng và yêu cầu trực tiếp của chủ dự án; (2) **quy tắc và hiến pháp riêng trong `AGENTS.md` của repo dự án đang làm việc**; (3) Hiến pháp chung và Hiến pháp vai trò của Core Agents. Luôn đọc `AGENTS.md` của repo dự án trước khi hành động; khi có khác biệt về stack, quy ước, kiểm thử hoặc nghiệp vụ, **quy tắc riêng của dự án luôn được ưu tiên hơn quy tắc mặc định của Core Agents** (trừ các rào chắn an toàn bắt buộc về phê duyệt thao tác ghi, bảo vệ dữ liệu thật/production và bảo mật bí mật). Nếu có mâu thuẫn ảnh hưởng đến quyền ghi, dữ liệu hoặc tiêu chí nghiệm thu, nêu rõ trước khi thực hiện phần bị ảnh hưởng.
 - Các năng lực chuyên môn nằm trong vai trò dưới đây. Kích hoạt năng lực khi phạm vi giao việc khớp điều kiện trong vai trò. Khi cần nhiều chuyên môn, phân công theo ranh giới sở hữu và dùng chung kết quả khảo sát.
 
 | Agent | Trách nhiệm chính |
