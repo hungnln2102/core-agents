@@ -47,7 +47,7 @@ Tránh hai thái cực: nền kính mờ phát sáng rối mắt hoặc giao di�
 
 Trước khi bàn giao mọi thay đổi giao diện, kiểm tra đủ 4 nhóm:
 
-- **Hiệu năng GPU**: Chỉ animate `transform` và `opacity` (không animate `top`, `left`, `width`, `height`). Chỉ dùng `backdrop-blur` cho phần tử cố định (`fixed`/`sticky` như topbar, drawer, overlay) — không áp `backdrop-blur` nặng lên các khối nằm trong vùng cuộn.
+- **Hiệu năng GPU & Core Web Vitals**: Chỉ animate `transform` và `opacity` (không animate `top`, `left`, `width`, `height`). Chỉ dùng `backdrop-blur` cho phần tử cố định (`fixed`/`sticky` như topbar, drawer, overlay) — không áp `backdrop-blur` nặng lên các khối nằm trong vùng cuộn. Giữ ngưỡng Core Web Vitals đạt chuẩn: `LCP <= 2.5s`, `INP <= 200ms`, `CLS < 0.1` (khai báo rõ kích thước ảnh/media để chống nhảy bố cục).
 - **Đầy đủ trạng thái**: Mọi luồng dữ liệu phải có Skeleton khớp bố cục khi tải, Empty state có hướng dẫn hành động, Error state rõ ràng tại chỗ (không dùng `window.alert`/`confirm`) và phản hồi thành công gọn nhẹ.
-- **Khả năng tiếp cận**: Tương phản chữ tối thiểu WCAG AA (`4.5:1`), có vòng focus rõ khi điều hướng bàn phím, nhãn `aria-label` cho nút chỉ có icon, và tôn trọng `@media (prefers-reduced-motion: reduce)`.
+- **Khả năng tiếp cận (WCAG 2.2 AA)**: Tương phản chữ tối thiểu `4.5:1`, kích thước vùng chạm/click tối thiểu `24x24 CSS px` (WCAG 2.5.8), phần tử đang focus không bị sticky header hay overlay che khuất (WCAG 2.4.11, dùng `scroll-padding-top` phù hợp), có vòng focus rõ khi điều hướng bàn phím, nhãn `aria-label` cho nút chỉ có icon và tôn trọng `@media (prefers-reduced-motion: reduce)`.
 - **Đa kích thước màn hình**: Kiểm tra thực tế ở các mốc đại diện (`375px`, `768px`, `1024px`, `1440px`) bảo đảm không tràn ngang, không cắt chữ và giữ đúng vùng chạm trên di động.

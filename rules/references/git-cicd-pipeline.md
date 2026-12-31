@@ -23,7 +23,13 @@ Tài liệu tham chiếu chuẩn cho **Git & CI/CD Specialist** nhằm bảo đ�
    - Khuyến nghị cài đặt `pre-push` hook để tự động chạy Local CI Mirror trước mỗi lần push.
    - Sau khi đẩy nhánh hoặc mở pull request, kiểm tra trạng thái chạy CI thực tế trên remote và báo cáo bằng chứng hoàn tất.
 
-## 2. Nguyên tắc xử lý khi CI lỗi
+## 2. Nguyên tắc bảo mật & tốc độ CI/CD (Hardening & DORA)
+
+- **Bảo mật workflow CI/CD**: Thiết lập quyền token tối thiểu (`permissions: contents: read` ở mức workflow, chỉ nâng quyền cục bộ tại job thực sự cần). Ghim action bên thứ ba theo commit SHA bất biến kèm chú thích phiên bản thay vì tag trôi khi repo hỗ trợ. Tuyệt đối không chạy mã không tin cậy trên ngữ cảnh `pull_request_target`, và ưu tiên xác thực ngắn hạn qua OIDC thay cho khóa bí mật tĩnh dài hạn.
+- **Bảo vệ nhánh chính (Branch Protection)**: Bắt buộc đi qua pull request, yêu cầu status check CI xanh và nhánh cập nhật mới nhất trước khi merge vào `main`.
+- **Tốc độ phản hồi (DORA)**: Giữ vòng lặp CI cục bộ và PR nhanh (mục tiêu dưới 5–10 phút) nhờ bộ test gọn, song song hóa và cache phụ thuộc hợp lý.
+
+## 3. Nguyên tắc xử lý khi CI lỗi
 
 - Không vượt rào kiểm tra (không dùng `--no-verify` trừ khi chủ dự án phê duyệt rõ ràng cho tình huống khẩn cấp).
 - Khi CI remote lỗi ở bước đã xanh tại cục bộ, ghi nhận sai khác môi trường (phiên bản runtime, line ending, đường dẫn, biến môi trường) và bổ sung kiểm tra tương ứng vào Local CI Mirror để không tái diễn.
