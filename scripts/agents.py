@@ -24,6 +24,7 @@ ROLES = {
     "git-cicd-specialist": "Manage Git pull/push workflows and enforce local CI/CD parity before pushing.",
 }
 TRANSACTION_ROLES = {"backend-specialist", "finance-specialist"}
+BACKEND_BUSINESS_FLOW_ROLES = {"backend-specialist"}
 FRONTEND_DESIGN_ROLES = {"frontend-lead"}
 SECURITY_ROLES = {"security-auditor"}
 CICD_ROLES = {"git-cicd-specialist"}
@@ -47,6 +48,7 @@ def read(path: Path) -> str:
 def render() -> dict[str, str]:
     common = read(ROOT / "rules/AGENTS.md").strip()
     acid = read(ROOT / "rules/references/acid-transactions.md").strip()
+    backend_flow = read(ROOT / "rules/references/backend-business-flow.md").strip()
     ui_ux = read(ROOT / "rules/references/ui-ux-pro-craft.md").strip()
     security = read(ROOT / "rules/references/security-checklist.md").strip()
     cicd = read(ROOT / "rules/references/git-cicd-pipeline.md").strip()
@@ -56,6 +58,8 @@ def render() -> dict[str, str]:
         instructions = [common, read(ROOT / "rules/roles" / f"{role}.md").strip()]
         if role in TRANSACTION_ROLES:
             instructions.append(acid)
+        if role in BACKEND_BUSINESS_FLOW_ROLES:
+            instructions.append(backend_flow)
         if role in FRONTEND_DESIGN_ROLES:
             instructions.append(ui_ux)
         if role in SECURITY_ROLES:

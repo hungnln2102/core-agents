@@ -5,7 +5,7 @@
 Người dùng có thể gọi tám agent theo ID hiện hành trong nhiều repo. Mỗi agent xác định năng lực cần áp dụng từ nhiệm vụ được giao, Hiến pháp vai trò và quy ước của repo sở hữu. Bộ phân phối Core Agents dùng các định nghĩa agent để cung cấp năng lực chuyên môn.
 
 - Hiến pháp chung quy định thẩm quyền, ba mức thay đổi, Gói Đề Xuất Hợp Nhất, production, Git và nghiệm thu.
-- Tám Hiến pháp vai trò tại `rules/roles/` giữ năng lực, điều kiện áp dụng, đầu ra và bàn giao. Các tài liệu tham chiếu chuyên sâu đặt tại `rules/references/` gồm ACID (`acid-transactions.md`), UX/UI Pro Craft (`ui-ux-pro-craft.md`), Security Checklist (`security-checklist.md`) và Git CI/CD Pipeline (`git-cicd-pipeline.md`).
+- Tám Hiến pháp vai trò tại `rules/roles/` giữ năng lực, điều kiện áp dụng, đầu ra và bàn giao. Các tài liệu tham chiếu chuyên sâu đặt tại `rules/references/` gồm ACID (`acid-transactions.md`), Luồng nghiệp vụ Backend kèm ví dụ (`backend-business-flow.md`), UX/UI Pro Craft (`ui-ux-pro-craft.md`), Security Checklist (`security-checklist.md`) và Git CI/CD Pipeline (`git-cicd-pipeline.md`).
 - TOML được sinh từ Hiến pháp chung, đúng một Hiến pháp vai trò và các tài liệu tham chiếu tương ứng theo vai trò.
 - Installer Python cài tám TOML vào thư mục `agents` của Codex. Khi cập nhật, installer giữ cấu hình ngoài tám ID quản lý và xử lý minh bạch định nghĩa cùng tên đã tùy chỉnh.
 - Hướng dẫn cài đặt ghi trạng thái hỗ trợ theo runtime có bằng chứng. Việc Antigravity tự nạp các Hiến pháp vai trò cần được xác minh riêng.
@@ -96,6 +96,7 @@ Scenario: Trình thay đổi Hiến pháp qua pull request
 **Spec-Kit**
 
 - **User Stories & Bóc tách phạm vi** — Người dùng đọc đúng tên nút trong tài liệu trợ giúp.
+- **Luồng & Quy tắc nghiệp vụ kèm Ví dụ minh họa** — Không thay đổi luồng nghiệp vụ (chỉ đồng bộ nhãn hiển thị trên tài liệu).
 - **Reuse Audit & Redlines** — Dùng tên hiện có trên giao diện. Phạm vi chỉ gồm một dòng tài liệu.
 - **Tiêu chí nghiệm thu**
 

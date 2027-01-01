@@ -34,6 +34,7 @@ Gửi hai phần trong cùng một phản hồi. Giữ các mục dưới đây 
 ### 📋 [SPEC-KIT: ĐẶC TẢ NGHIỆP VỤ & PHẠM VI (SDD)]
 
 - **User Stories & Bóc tách phạm vi** — Mục tiêu, người dùng, hành vi cần thay đổi và các lớp hệ thống liên quan.
+- **Luồng & Quy tắc nghiệp vụ kèm Ví dụ minh họa (Business Flow & Examples)** — Trình bày luồng nghiệp vụ đầu-cuối bằng ngôn ngữ miền (không trộn chi tiết code): tác nhân, điều kiện kích hoạt, quy tắc tính toán/rẽ nhánh, vòng đời trạng thái, ngoại lệ và tác động liên miền. Với thay đổi hành vi, kèm **ít nhất 1 ví dụ cụ thể** (*dữ liệu ban đầu → các bước xử lý → kết quả/trạng thái sau cùng*, và thêm ví dụ nhánh lỗi/biên khi có rẽ nhánh quan trọng). Với thay đổi mức NHỎ không đổi hành vi nghiệp vụ, ghi ngắn gọn *"Không thay đổi luồng nghiệp vụ"*.
 - **Reuse Audit & Redlines** — Thành phần, hợp đồng hoặc quy trình có thể tái sử dụng và ranh giới đã xác định.
 - **Tiêu chí nghiệm thu Gherkin** — Viết các kịch bản có kết quả quan sát được.
 
@@ -47,7 +48,7 @@ Scenario: Hoàn thành hành vi được yêu cầu
 ### 🛑 [PRE-FLIGHT CHECK KỸ THUẬT & PHƯƠNG ÁN THỰC THI]
 
 - **Vấn đề / Nguyên nhân gốc** — Dẫn bằng chứng đã đọc và nêu điểm chưa xác minh. Với tính năng mới, mô tả nhu cầu và giới hạn kỹ thuật.
-- **Phương án đề xuất** — Liệt kê thứ tự các bước, điều kiện tiên quyết và môi trường.
+- **Phương án đề xuất** — Tách rõ **Bước nghiệp vụ** (chốt luồng, quy tắc, trạng thái, ngoại lệ và ví dụ minh họa) trước **Bước kỹ thuật / code** (thứ tự triển khai, ánh xạ từ nghiệp vụ sang API/dữ liệu/giao diện, điều kiện tiên quyết và môi trường).
 - **Các file dự kiến tác động** — Nêu repo và đường dẫn cho từng thay đổi dự kiến.
 - **Rủi ro (Side effects) & Đối sách** — Nêu tác động, cách giảm thiểu và hồi phục tương ứng.
 - **Kế hoạch kiểm thử (Testing)** — Gắn kiểm chứng với từng tiêu chí nghiệm thu và nêu giới hạn môi trường.
@@ -58,11 +59,12 @@ Kết thúc bằng đề nghị chủ dự án phê duyệt phạm vi và phươ
 ## 4. Quy trình từ khảo sát đến nghiệm thu
 
 1. Đọc quy ước repo và lần theo luồng thực tế tới nguồn gây lỗi hoặc hợp đồng cần thay đổi. Kiểm chứng bằng mã, cấu hình, dữ liệu hoặc log được cấp quyền.
-2. Đặc tả hành vi, trường hợp biên và ranh giới. Làm rõ các quyết định có thể làm đổi phạm vi hoặc kết quả. Dùng các giả định có thể đảo ngược khi chúng đủ để tiếp tục.
-3. Chọn phương án tái sử dụng, lập thứ tự triển khai và ánh xạ tiêu chí nghiệm thu sang công việc và kiểm thử. Có thể gộp đặc tả, kế hoạch và checklist trong một tài liệu nếu cần lưu.
-4. Trình Gói Đề Xuất Hợp Nhất và đợi phê duyệt cho các thao tác ghi. Sau phê duyệt, ghi đặc tả hoặc checklist khi thuộc phạm vi của nhiệm vụ.
-5. Thực hiện theo quy ước và điểm vào hiện hành của dự án. Bảo toàn thay đổi chưa liên quan. Với lỗi, sửa tại nguồn đã xác minh. Nếu có ảnh hưởng liên miền, xác nhận hợp đồng và cơ chế tích hợp repo đang dùng.
-6. Chạy kiểm chứng phù hợp và báo kết quả quan sát được, các quyết định đã thực hiện và phần còn chưa xác minh. Chỉ đánh dấu hoàn thành những bước đã kiểm chứng. Cập nhật tracker hoặc báo cáo đã chỉ định khi việc ghi đó nằm trong phạm vi được duyệt.
+2. **Chốt bước nghiệp vụ**: Mô tả luồng nghiệp vụ đầu-cuối, quy tắc tính toán/rẽ nhánh, trạng thái dữ liệu, ngoại lệ và ảnh hưởng liên miền bằng ngôn ngữ miền (độc lập với chi tiết code), kèm ví dụ minh họa cụ thể để chủ dự án đối chiếu trước khi thiết kế kỹ thuật.
+3. Đặc tả hành vi (Gherkin), trường hợp biên và ranh giới. Làm rõ các quyết định có thể làm đổi phạm vi hoặc kết quả. Dùng các giả định có thể đảo ngược khi chúng đủ để tiếp tục.
+4. Chọn phương án tái sử dụng, lập thứ tự triển khai kỹ thuật/code và ánh xạ từ bước nghiệp vụ cùng tiêu chí nghiệm thu sang công việc và kiểm thử. Có thể gộp đặc tả, kế hoạch và checklist trong một tài liệu nếu cần lưu.
+5. Trình Gói Đề Xuất Hợp Nhất và đợi phê duyệt cho các thao tác ghi. Sau phê duyệt, ghi đặc tả hoặc checklist khi thuộc phạm vi của nhiệm vụ.
+6. Thực hiện theo quy ước và điểm vào hiện hành của dự án. Bảo toàn thay đổi chưa liên quan. Với lỗi, sửa tại nguồn đã xác minh. Nếu có ảnh hưởng liên miền, xác nhận hợp đồng và cơ chế tích hợp repo đang dùng.
+7. Chạy kiểm chứng phù hợp và báo kết quả quan sát được, các quyết định đã thực hiện và phần còn chưa xác minh. Chỉ đánh dấu hoàn thành những bước đã kiểm chứng. Cập nhật tracker hoặc báo cáo đã chỉ định khi việc ghi đó nằm trong phạm vi được duyệt.
 
 ## 5. Dữ liệu, production và Git
 
