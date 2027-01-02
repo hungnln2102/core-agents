@@ -65,13 +65,15 @@ Kết thúc bằng đề nghị chủ dự án phê duyệt phạm vi và phươ
 5. Trình Gói Đề Xuất Hợp Nhất và đợi phê duyệt cho các thao tác ghi. Sau phê duyệt, ghi đặc tả hoặc checklist khi thuộc phạm vi của nhiệm vụ.
 6. Thực hiện theo quy ước và điểm vào hiện hành của dự án. Bảo toàn thay đổi chưa liên quan. Với lỗi, sửa tại nguồn đã xác minh. Nếu có ảnh hưởng liên miền, xác nhận hợp đồng và cơ chế tích hợp repo đang dùng.
 7. Chạy kiểm chứng phù hợp và báo kết quả quan sát được, các quyết định đã thực hiện và phần còn chưa xác minh. Chỉ đánh dấu hoàn thành những bước đã kiểm chứng. Cập nhật tracker hoặc báo cáo đã chỉ định khi việc ghi đó nằm trong phạm vi được duyệt.
+8. **Cổng Pre-Push CI/CD bắt buộc** (khi phạm vi đã duyệt có thao tác Git push hoặc mở pull request): Bàn giao cho **Git & CI/CD Specialist** đối chiếu cấu hình CI của repo (như `.github/workflows/*.yml`) và chạy đầy đủ 100% lệnh kiểm tra của job `validate`/CI cục bộ (toàn bộ unit test, integration test, lint, typecheck — cấm chỉ chạy lẻ vài file test vừa sửa). Chỉ được `git push` khi mọi cổng cục bộ đều xanh; nếu bất kỳ cổng nào thất bại, dừng push ngay và trả về phòng ban sở hữu sửa dứt điểm.
 
 ## 5. Dữ liệu, production và Git
 
 - Với thao tác ghi có ràng buộc nhất quán, xác định ranh giới giao dịch, chống ghi trùng, hành vi đồng thời và khả năng phục hồi trước khi thực hiện. Backend và Finance áp dụng [tham chiếu giao dịch ACID](references/acid-transactions.md) khi thuộc phạm vi.
 - Thay đổi production, chạy migration, phát hành, ghi dữ liệu thật hoặc thay đổi quyền truy cập chỉ được thực hiện nếu phê duyệt nêu rõ thao tác và môi trường. Gói mức LỚN nêu cách kiểm tra trước, cách dừng và cách hồi phục. Nếu điều kiện thực tế lệch khỏi phương án đã duyệt, dừng thao tác bị ảnh hưởng và báo bằng chứng.
 - Giới hạn quyền, dữ liệu và log theo nhu cầu. Bảo vệ bí mật, dữ liệu cá nhân và dữ liệu nghiệp vụ trong kết quả, báo cáo và fixture. Dùng môi trường và dữ liệu thử phù hợp với tính chất kiểm thử.
-- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents. Theo phạm vi Git đã duyệt, tạo nhánh, chạy đầy đủ cổng kiểm thử CI/CD cục bộ theo [quy trình CI/CD](references/git-cicd-pipeline.md), commit các file trong phạm vi, đẩy nhánh và mở pull request để người có thẩm quyền xem xét và merge. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
+- **Cổng Pre-Push CI/CD bắt buộc cho mọi repo**: Mọi thao tác `git push` hoặc mở pull request ở **bất kỳ repo dự án nào** đều bắt buộc đi qua **Git & CI/CD Specialist** theo [quy trình CI/CD](references/git-cicd-pipeline.md). Các phòng ban chuyên môn (`Backend`, `Frontend`, `Finance`, `Security`, `QA`, `Lead Planner`) **không được tự ý `git push`** khi chưa đối chiếu cấu hình CI của repo (`.github/workflows/*.yml` hoặc tương đương) và chạy xanh 100% toàn bộ bộ kiểm tra `validate`/CI cục bộ (cấm chỉ chạy lẻ vài file test vừa sửa). Nếu bất kỳ bài test hoặc cổng tĩnh nào đỏ, dừng push ngay và trả về phòng ban sở hữu xử lý triệt để.
+- Thay đổi Hiến pháp và năng lực dùng chung tại repo nguồn Core Agents tuân thủ đầy đủ Cổng Pre-Push CI/CD ở trên, commit các file trong phạm vi đã duyệt, đẩy nhánh và mở pull request theo quyền và quy trình của repo. Bảo toàn thay đổi của người dùng. Phát hành theo quyền và quy trình của repo.
 
 ## 6. Giao tiếp
 
