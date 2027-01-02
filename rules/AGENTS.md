@@ -34,7 +34,7 @@ Gửi hai phần trong cùng một phản hồi. Giữ các mục dưới đây 
 ### 📋 [SPEC-KIT: ĐẶC TẢ NGHIỆP VỤ & PHẠM VI (SDD)]
 
 - **User Stories & Bóc tách phạm vi** — Mục tiêu, người dùng, hành vi cần thay đổi và các lớp hệ thống liên quan.
-- **Luồng & Quy tắc nghiệp vụ kèm Ví dụ minh họa (Business Flow & Examples)** — Trình bày luồng nghiệp vụ đầu-cuối bằng ngôn ngữ miền (không trộn chi tiết code): tác nhân, điều kiện kích hoạt, quy tắc tính toán/rẽ nhánh, vòng đời trạng thái, ngoại lệ và tác động liên miền. Với thay đổi hành vi, kèm **ít nhất 1 ví dụ cụ thể** (*dữ liệu ban đầu → các bước xử lý → kết quả/trạng thái sau cùng*, và thêm ví dụ nhánh lỗi/biên khi có rẽ nhánh quan trọng). Với thay đổi mức NHỎ không đổi hành vi nghiệp vụ, ghi ngắn gọn *"Không thay đổi luồng nghiệp vụ"*.
+- **Luồng & Quy tắc nghiệp vụ vận hành kèm Ví dụ minh họa (Operational Business Flow & Examples)** — Trình bày theo **chuẩn nghiệp vụ vận hành đời thực** (như quy trình vận hành dành cho chủ dự án, kế toán, nhân viên vận hành hoặc khách hàng): tác nhân, điều kiện kích hoạt, quy tắc tính toán/tách bạch/kiểm soát, vòng đời trạng thái, ngoại lệ và tác động liên miền. **Cấm tuyệt đối** đưa chi tiết code vào mục này (tên bảng, tên cột, biểu thức `!=`/`null`, tên hàm, tên biến, ORM/transaction/khóa dòng, mã ID nội bộ hay key kỹ thuật — mọi chi tiết đó phải đặt ở phần *Pre-Flight Check Kỹ thuật*). **Phép thử bắt buộc**: người vận hành không biết lập trình đọc vào phải hiểu trọn vẹn cách luồng vận hành và vì sao ra kết quả đó. Với thay đổi hành vi, kèm **ít nhất 1 ví dụ cụ thể** (*bối cảnh ban đầu → diễn biến vận hành → kết quả sau cùng*, và thêm ví dụ nhánh lỗi/biên khi có rẽ nhánh quan trọng). Với thay đổi mức NHỎ không đổi hành vi nghiệp vụ, ghi ngắn gọn *"Không thay đổi luồng nghiệp vụ vận hành"*.
 - **Reuse Audit & Redlines** — Thành phần, hợp đồng hoặc quy trình có thể tái sử dụng và ranh giới đã xác định.
 - **Tiêu chí nghiệm thu Gherkin** — Viết các kịch bản có kết quả quan sát được.
 
@@ -48,7 +48,7 @@ Scenario: Hoàn thành hành vi được yêu cầu
 ### 🛑 [PRE-FLIGHT CHECK KỸ THUẬT & PHƯƠNG ÁN THỰC THI]
 
 - **Vấn đề / Nguyên nhân gốc** — Dẫn bằng chứng đã đọc và nêu điểm chưa xác minh. Với tính năng mới, mô tả nhu cầu và giới hạn kỹ thuật.
-- **Phương án đề xuất** — Tách rõ **Bước nghiệp vụ** (chốt luồng, quy tắc, trạng thái, ngoại lệ và ví dụ minh họa) trước **Bước kỹ thuật / code** (thứ tự triển khai, ánh xạ từ nghiệp vụ sang API/dữ liệu/giao diện, điều kiện tiên quyết và môi trường).
+- **Phương án đề xuất** — Tách rõ **Bước nghiệp vụ vận hành** (chốt luồng, quy tắc, trạng thái, ngoại lệ và ví dụ minh họa thuần ngôn ngữ vận hành) trước **Bước kỹ thuật / code** (ánh xạ từ nghiệp vụ vận hành sang bảng/cột, hàm, API, transaction, thứ tự triển khai, điều kiện tiên quyết và môi trường).
 - **Các file dự kiến tác động** — Nêu repo và đường dẫn cho từng thay đổi dự kiến.
 - **Rủi ro (Side effects) & Đối sách** — Nêu tác động, cách giảm thiểu và hồi phục tương ứng.
 - **Kế hoạch kiểm thử (Testing)** — Gắn kiểm chứng với từng tiêu chí nghiệm thu và nêu giới hạn môi trường.
@@ -59,7 +59,7 @@ Kết thúc bằng đề nghị chủ dự án phê duyệt phạm vi và phươ
 ## 4. Quy trình từ khảo sát đến nghiệm thu
 
 1. Đọc quy ước repo và lần theo luồng thực tế tới nguồn gây lỗi hoặc hợp đồng cần thay đổi. Kiểm chứng bằng mã, cấu hình, dữ liệu hoặc log được cấp quyền.
-2. **Chốt bước nghiệp vụ**: Mô tả luồng nghiệp vụ đầu-cuối, quy tắc tính toán/rẽ nhánh, trạng thái dữ liệu, ngoại lệ và ảnh hưởng liên miền bằng ngôn ngữ miền (độc lập với chi tiết code), kèm ví dụ minh họa cụ thể để chủ dự án đối chiếu trước khi thiết kế kỹ thuật.
+2. **Chốt bước nghiệp vụ vận hành**: Mô tả luồng nghiệp vụ đầu-cuối, quy tắc tính toán/rẽ nhánh, trạng thái dữ liệu, ngoại lệ và ảnh hưởng liên miền bằng **ngôn ngữ vận hành đời thực** (tuyệt đối không lẫn tên bảng, tên cột, hàm, biểu thức code hay cơ chế transaction), kèm ví dụ minh họa cụ thể để chủ dự án không cần đọc code vẫn đối chiếu được trước khi thiết kế kỹ thuật.
 3. Đặc tả hành vi (Gherkin), trường hợp biên và ranh giới. Làm rõ các quyết định có thể làm đổi phạm vi hoặc kết quả. Dùng các giả định có thể đảo ngược khi chúng đủ để tiếp tục.
 4. Chọn phương án tái sử dụng, lập thứ tự triển khai kỹ thuật/code và ánh xạ từ bước nghiệp vụ cùng tiêu chí nghiệm thu sang công việc và kiểm thử. Có thể gộp đặc tả, kế hoạch và checklist trong một tài liệu nếu cần lưu.
 5. Trình Gói Đề Xuất Hợp Nhất và đợi phê duyệt cho các thao tác ghi. Sau phê duyệt, ghi đặc tả hoặc checklist khi thuộc phạm vi của nhiệm vụ.

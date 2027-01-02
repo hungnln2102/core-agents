@@ -1,33 +1,42 @@
-# Quy chuẩn Mô tả Luồng Nghiệp vụ Backend kèm Ví dụ Thực tế
+# Quy chuẩn Mô tả Luồng Nghiệp vụ Vận hành cho Backend kèm Ví dụ Thực tế
 
-Áp dụng cho **Backend Specialist** khi đề xuất, thiết kế, chỉnh sửa hoặc giải thích bất kỳ luồng xử lý nghiệp vụ nào (API, dịch vụ nghiệp vụ, máy trạng thái, công thức tính toán, webhook, tác vụ nền hoặc đối soát).
+Áp dụng cho **Backend Specialist** khi đề xuất, thiết kế, chỉnh sửa hoặc giải thích bất kỳ luồng xử lý nghiệp vụ nào (API, dịch vụ nghiệp vụ, máy trạng thái, công thức tính toán, đối soát tài chính, webhook hoặc tác vụ nền).
 
 ## 1. Bốn nguyên tắc bắt buộc
 
-- **Tách luồng nghiệp vụ khỏi chi tiết code**: Trước khi nêu tên endpoint, service, bảng cơ sở dữ liệu, truy vấn SQL hay hàng đợi, trình bày luồng xử lý bằng ngôn ngữ miền/nghiệp vụ thuần túy để người dùng không đọc code vẫn kiểm tra được đúng logic.
-- **Bắt buộc kèm ví dụ minh họa cụ thể (Concrete Walkthrough)**:
-  - Mọi luồng nghiệp vụ mới hoặc thay đổi hành vi phải có ít nhất **1 ví dụ luồng chính (Happy Path)** sử dụng dữ liệu giả lập có con số, trạng thái và kết quả cụ thể.
-  - Khi luồng có điều kiện từ chối, rẽ nhánh quan trọng, công thức tính toán phức tạp, cạnh tranh đồng thời hoặc gọi lặp (idempotency), bổ sung thêm **ít nhất 1 ví dụ nhánh lỗi / biên (Edge/Error Case)** để người dùng thấy rõ hệ thống xử lý thế nào khi có sự cố.
-- **Trình bày theo khuôn mẫu 4 bước**:
-  1. **Bối cảnh / Dữ liệu ban đầu**: Trạng thái và số liệu trước khi luồng chạy.
-  2. **Hành động kích hoạt**: Ai hoặc sự kiện nào gửi yêu cầu gì.
-  3. **Diễn biến từng bước**: Các bước kiểm tra điều kiện, tính toán, chuyển đổi trạng thái và tác động phụ (gắn kèm giá trị cụ thể ở từng bước).
-  4. **Kết quả sau cùng**: Phản hồi người dùng nhận được, trạng thái dữ liệu mới và sự kiện/thông báo phát sinh.
-- **Dữ liệu ví dụ an toàn và sát ngữ cảnh**: Chọn dữ liệu minh họa gần với nghiệp vụ thật của dự án để dễ đối chiếu, nhưng **tuyệt đối không đưa dữ liệu thật, thông tin cá nhân (PII) hay bí mật từ production** vào ví dụ.
+- **Viết theo chuẩn nghiệp vụ vận hành, cấm nghiệp vụ code**: Phần mô tả luồng nghiệp vụ phải đọc được như một **quy trình vận hành thực tế (SOP)** dành cho chủ dự án, kế toán, nhân viên vận hành hoặc khách hàng. **Phép thử bắt buộc**: nếu người không biết lập trình phải dừng lại hỏi một khái niệm kỹ thuật trong phần nghiệp vụ thì bản mô tả **chưa đạt** và phải viết lại.
+- **Danh sách cấm tuyệt đối trong phần nghiệp vụ vận hành**: Không đưa tên bảng cơ sở dữ liệu, tên cột, biểu thức code (`!=`, `null`, `>=` theo tên trường), tên hàm/service/biến, tên ORM hay cơ chế giao dịch (`Knex`, `Transaction ACID`, `khóa dòng`, `rollback`, `outbox`), mã ID kỹ thuật nội bộ (`#1005`, `#78`) hoặc key định danh kỹ thuật (`fixed_cost_cash:1:2027-01`). Toàn bộ chi tiết kỹ thuật đó **chỉ được phép đặt ở phần Pre-Flight Check Kỹ thuật**.
+- **Bắt buộc kèm ví dụ vận hành cụ thể (Concrete Walkthrough)**:
+  - Mọi luồng nghiệp vụ mới hoặc thay đổi hành vi phải có ít nhất **1 ví dụ luồng chính (Happy Path)** với số liệu, tên tài khoản/chứng từ và trạng thái dễ hiểu ngoài đời thực.
+  - Khi luồng có điều kiện từ chối, rẽ nhánh quan trọng, công thức tính toán phức tạp, chống trừ/ghi trùng (idempotency) hoặc cạnh tranh đồng thời, bổ sung thêm **ít nhất 1 ví dụ nhánh lỗi / biên (Edge/Error Case)** diễn đạt bằng kết quả vận hành thực tế.
+- **Trình bày theo khuôn mẫu 4 phần & dữ liệu an toàn**:
+  1. **Bối cảnh ban đầu**: Số dư, tồn kho hoặc trạng thái thực tế trước khi thao tác diễn ra.
+  2. **Hành động kích hoạt**: Ai thực hiện việc gì ngoài đời thực.
+  3. **Diễn biến vận hành từng bước**: Các bước kiểm tra, tính toán, khấu trừ, chuyển trạng thái bằng ngôn ngữ vận hành kèm số liệu cụ thể.
+  4. **Kết quả vận hành sau cùng**: Số dư/trạng thái mới, chứng từ cập nhật và tác động (hoặc không tác động) sang các chỉ số liên quan.
+  - Chỉ dùng dữ liệu minh họa giả lập sát ngữ cảnh dự án; **tuyệt đối không đưa dữ liệu thật, thông tin cá nhân (PII) hay bí mật từ production** vào ví dụ.
 
-## 2. Ví dụ mẫu chuẩn
+## 2. Đối chiếu SAI (Nghiệp vụ code) và ĐÚNG (Nghiệp vụ vận hành)
 
-### Luồng chính (Happy Path) — Xác nhận đơn hàng và giữ tồn kho
+| Cách viết SAI (Nghiệp vụ code — CẤM ở bước nghiệp vụ) | Cách viết ĐÚNG (Nghiệp vụ vận hành — BẮT BUỘC) |
+| --- | --- |
+| Chỉ cộng ví có `account_scope != 'PERSONAL'`. | Tài sản của Shop chỉ tính tiền trong các quỹ kinh doanh đang hoạt động của cửa hàng, tách bạch hoàn toàn khỏi tiền cá nhân của chủ shop. |
+| `debt_payment_logs #78` có `financial_account_id = null`. | Khoản Tiền Nhà tháng `01/2027` (`5.238.000 đ`) đã được ghi nhận thanh toán nhưng chưa gắn với nguồn tiền chi trả cụ thể. |
+| Chạy 1 `Knex Transaction ACID`: khóa dòng `#78` & `#1005` → gọi `debitFinancialAccount` → ghi `financial_account_ledger` → ghi `personal_debit_transaction_logs`. | Khấu trừ đúng `5.238.000 đ` khỏi Ví Tiền Mặt cá nhân, gắn nguồn chi cho chứng từ Tiền Nhà *(hai bước luôn đi cùng nhau; nếu lỗi thì không đổi số dư lẫn chứng từ)* và lưu vào sổ lịch sử chi tiêu cá nhân. |
 
-- **Bối cảnh ban đầu**: Sản phẩm `Áo khoác A` có tồn kho khả dụng = `10`, đơn giá = `250.000đ`.
-- **Hành động kích hoạt**: Khách hàng gửi yêu cầu đặt `2` sản phẩm `Áo khoác A`.
-- **Diễn biến từng bước**:
-  1. Hệ thống kiểm tra tồn kho khả dụng (`10 >= 2`) → hợp lệ.
-  2. Tính tổng tiền đơn hàng (`2 × 250.000đ = 500.000đ`) và tạo đơn `#DH-102` ở trạng thái `Chờ thanh toán`.
-  3. Giữ chỗ `2` sản phẩm, cập nhật tồn kho khả dụng từ `10` xuống `8`.
-- **Kết quả sau cùng**: Khách hàng nhận mã đơn `#DH-102`, số tiền `500.000đ` và hạn thanh toán `15 phút`; tồn kho khả dụng còn `8`.
+## 3. Ví dụ mẫu chuẩn
 
-### Nhánh lỗi / biên (Edge/Error Case) — Tồn kho không đủ hoặc gọi lặp
+### Luồng chính (Happy Path) — Đối soát khoản chi Tiền Nhà từ Ví Tiền Mặt cá nhân
 
-- **Tồn kho không đủ**: Tồn kho khả dụng chỉ còn `1` nhưng khách đặt `2` → Hệ thống dừng ở bước kiểm tra, từ chối tạo đơn, giữ nguyên tồn kho = `1` và trả thông báo rõ sản phẩm không đủ số lượng.
-- **Gọi lặp (Idempotency)**: Yêu cầu thanh toán cho đơn `#DH-102` (đã chuyển sang `Đã thanh toán`) bị gửi lại lần 2 do lỗi mạng → Hệ thống nhận diện đơn đã hoàn tất, không trừ tiền hay trừ kho lần thứ hai và trả lại kết quả đã xác nhận trước đó.
+- **Bối cảnh ban đầu**: Ví Tiền Mặt cá nhân đang có `5.330.000 đ`. Khoản Tiền Nhà tháng `01/2027` (`5.238.000 đ`) đã được ghi nhận thanh toán vào ngày `01/01/2027` nhưng chưa chọn nguồn tiền chi trả nên số dư Ví Tiền Mặt chưa bị trừ.
+- **Hành động kích hoạt**: Chủ shop thực hiện đối soát và xác nhận khoản Tiền Nhà tháng `01/2027` được chi từ Ví Tiền Mặt cá nhân.
+- **Diễn biến vận hành**:
+  1. Kiểm tra khoản Tiền Nhà tháng `01/2027` chưa gắn nguồn chi và Ví Tiền Mặt cá nhân đủ số dư (`5.330.000 đ` đủ trả `5.238.000 đ`).
+  2. Khấu trừ `5.238.000 đ` từ Ví Tiền Mặt cá nhân và gắn nguồn chi cho khoản Tiền Nhà *(bảo đảm trừ tiền và cập nhật chứng từ diễn ra trọn vẹn cùng lúc)*.
+  3. Giữ nguyên ngày thanh toán gốc `01/01/2027` và lưu bản ghi vào sổ lịch sử chi tiêu cá nhân để tiện đối chiếu.
+- **Kết quả vận hành sau cùng**: Ví Tiền Mặt cá nhân giảm từ `5.330.000 đ` còn `92.000 đ`; khoản Tiền Nhà tháng `01/2027` đã rõ nguồn chi; **Tài Sản Ròng của Shop giữ nguyên không thay đổi** vì khoản chi lấy từ tiền cá nhân chứ không lấy từ quỹ kinh doanh.
+
+### Nhánh lỗi / biên (Edge/Error Case) — Chạy đối soát lặp lại hoặc không đủ số dư
+
+- **Chạy đối soát lặp lần 2**: Nếu thao tác đối soát vô tình chạy lại cho khoản Tiền Nhà tháng `01/2027` đã gắn nguồn chi Ví Tiền Mặt, hệ thống nhận diện khoản này đã đối soát xong nên bỏ qua an toàn, **không trừ tiền lần thứ hai**.
+- **Số dư không đủ**: Nếu Ví Tiền Mặt cá nhân không đủ `5.238.000 đ`, hệ thống dừng đối soát, giữ nguyên số dư ví cùng trạng thái chứng từ và thông báo rõ lý do cho người vận hành.

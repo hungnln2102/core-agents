@@ -7,7 +7,7 @@ Bộ cấu hình gồm một Hiến pháp chung và tám Hiến pháp vai trò. 
 - [Hiến pháp chung](rules/AGENTS.md) quy định quyền hạn, phê duyệt và kiểm chứng.
 - [Hiến pháp vai trò](rules/roles/) quy định trách nhiệm, điều kiện áp dụng năng lực và điểm bàn giao.
 - [Hướng dẫn giao dịch](rules/references/acid-transactions.md) là nguồn dùng chung cho Backend và Finance.
-- [Quy chuẩn mô tả luồng nghiệp vụ Backend kèm ví dụ](rules/references/backend-business-flow.md) là nguồn chuẩn cho Backend Specialist khi trình bày luồng nghiệp vụ.
+- [Quy chuẩn mô tả luồng nghiệp vụ vận hành Backend kèm ví dụ](rules/references/backend-business-flow.md) là nguồn chuẩn cho Backend Specialist khi trình bày luồng nghiệp vụ vận hành.
 - [Chuẩn thiết kế UX/UI Pro Craft](rules/references/ui-ux-pro-craft.md) là nguồn chuẩn giao diện cho Frontend Lead.
 - [Danh mục kiểm toán bảo mật](rules/references/security-checklist.md) là nguồn chuẩn rà soát phòng thủ cho Security Auditor.
 - [Quy trình CI/CD và Cổng Pre-Push](rules/references/git-cicd-pipeline.md) là nguồn chuẩn vận hành Git và kiểm thử CI/CD cho Git & CI/CD Specialist.
